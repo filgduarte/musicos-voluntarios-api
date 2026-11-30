@@ -14,10 +14,12 @@ class Router
     public static function dispatch(): void
     {
         $method = $_SERVER['REQUEST_METHOD'];
-        $basePath = dirname($_SERVER['SCRIPT_NAME']);
-        $uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
-        $basePath = dirname($_SERVER['SCRIPT_NAME']);
-        $uri = preg_replace('#^' . preg_quote($basePath) . '#', '', $uri);
+        $basePath = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/');
+        $uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) ?: '/';
+
+        if ($basePath !== '' && str_starts_with($uri, $basePath . '/')) {
+            $uri = substr($uri, strlen($basePath));
+        }
 
         foreach (self::$routes as $route) {
             if ($route['method'] !== $method) continue;
