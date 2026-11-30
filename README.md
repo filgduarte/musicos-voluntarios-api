@@ -1,13 +1,12 @@
 # Músicos Voluntários API
 
-API PHP para cadastro de músicos, instrumentos e disponibilidades, com autenticação JWT e persistência em MySQL/MariaDB.
+API PHP básica para cadastro de músicos, instrumentos e disponibilidades, com autenticação JWT e persistência em MySQL/MariaDB.
 
 ## Requisitos
 
 - PHP 8.0 ou superior, com a extensão `pdo_mysql`.
 - Composer.
 - MySQL ou MariaDB em execução.
-- Usuário do banco com permissão para criar o banco, tabelas, índices e relacionamentos.
 
 ## Configuração
 
@@ -17,15 +16,17 @@ Instale as dependências:
 composer install
 ```
 
-Se ainda não existir um `.env`, copie o modelo e preencha suas credenciais:
+Se ainda não existir um `.env`, copie o modelo e altere com suas credenciais:
 
 ```powershell
 Copy-Item .env.example .env
 ```
 
-Se o `.env` já existir, mantenha suas configurações. `DB_PORT` é opcional e usa `3306` quando omitido. Não coloque aspas nem comentários ao final dos valores; comentários devem ocupar linhas próprias. `DB_PASS` pode ficar vazio caso o servidor permita essa autenticação.
-
-Use `DB_CHARSET=utf8mb4` para suportar acentos e emojis. O nome do banco aceita de 1 a 64 letras, números, underscores ou hífens.
+- `DB_PORT` é opcional e possui o valor padrão `3306`.
+- `DB_PASS` pode ficar vazio caso o servidor permita essa autenticação.
+- Use `DB_CHARSET=utf8mb4` para habilitar acentos e emojis.
+- O nome do banco aceita de 1 a 64 letras, números, underscores ou hífens.
+- Não coloque aspas nem comentários no final dos valores (comentários devem ocupar linhas próprias).
 
 Configure também `AUTH_USER`, `AUTH_PASS`, `JWT_SECRET`, `JWT_ISSUER` e `JWT_EXPIRATION` para acessar a API. Gere uma chave para `JWT_SECRET` com:
 
@@ -43,7 +44,7 @@ Execute na raiz do projeto:
 composer db:setup
 ```
 
-Sem Composer, o mesmo comando pode ser executado diretamente:
+Sem Composer, pode ser executado diretamente:
 
 ```powershell
 php scripts/setup-database.php
